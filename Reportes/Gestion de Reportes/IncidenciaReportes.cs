@@ -124,8 +124,6 @@ namespace Reportes
                                     TarjetaKpi("Tiempo prom. resolución", $"{metricas.TiempoPromedioResolucionHoras.Value:0.#} h", ColorAcero);
                                 if (metricas.PorcentajeSlaCumplido.HasValue)
                                     TarjetaKpi("SLA cumplido", $"{metricas.PorcentajeSlaCumplido.Value:0.#}%", metricas.PorcentajeSlaCumplido.Value >= 80 ? Colors.Green.Medium : Colors.Orange.Medium);
-                                if (metricas.SatisfaccionPromedio.HasValue)
-                                    TarjetaKpi("Satisfacción", $"{metricas.SatisfaccionPromedio.Value:0.0}/5", ColorAcero);
                             });
 
                             
@@ -453,9 +451,6 @@ col.Item().Border(1).BorderColor(Colors.Grey.Lighten2).Table(table =>
                     stats.Cell(fRow, 1).Value = "Tiempo Prom. Primera Respuesta (h)";
                     if (metricas.TiempoPrimeraRespuestaHoras.HasValue) stats.Cell(fRow, 2).Value = Math.Round(metricas.TiempoPrimeraRespuestaHoras.Value, 2); else stats.Cell(fRow, 2).Value = "-";
                     fRow++;
-                    stats.Cell(fRow, 1).Value = "Satisfacción promedio (1-5)";
-                    if (metricas.SatisfaccionPromedio.HasValue) stats.Cell(fRow, 2).Value = Math.Round(metricas.SatisfaccionPromedio.Value, 2); else stats.Cell(fRow, 2).Value = "-";
-                    stats.Cell(fRow, 3).Value = $"{metricas.TotalCalificaciones} calificación(es)"; fRow++;
                     fRow++;
 
                     if (incidenciasMesAnterior != null && incidenciasMesAnterior.Count > 0)

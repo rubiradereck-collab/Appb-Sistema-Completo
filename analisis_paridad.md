@@ -15,7 +15,6 @@ comparten la misma base de datos y, desde las etapas 2 a 4, las mismas reglas de
 | Incidencias: crear | Todos los campos; tipo del catálogo | Todos los campos; tipo del catálogo | Completa |
 | Incidencias: editar | Todos los campos según el rol; control de concurrencia | Estado, observaciones y "asignarme"; control de concurrencia | Parcial: la app no edita área, tipo ni descripción |
 | Incidencias: anular / borrar | Anular (admin, con motivo) y borrado definitivo explícito | Anular (admin, con motivo) | Parcial: borrado definitivo solo en escritorio |
-| Encuesta de satisfacción | — (se responde en la app o en Telegram) | Calificar 1 a 5 en el detalle del ticket | Solo app y Telegram |
 | Dashboard | Tarjetas, adopción, gráficos, filtros (incluye mes anterior), envío por correo | Tarjetas, gráficos, filtros, exportación | Completa en lo esencial |
 | Informe final y línea base | Sí (Dashboard → Informe final) | No | Solo escritorio |
 | Reportes PDF/Excel de incidencias | Sí | Sí (generados en el teléfono) | Completa |

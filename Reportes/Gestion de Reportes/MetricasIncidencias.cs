@@ -21,7 +21,5 @@ namespace Reportes
         public int TicketsEvaluadosSla { get; set; }
         /// <summary>Promedio de horas entre el reporte y la primera respuesta (solo tickets que la tienen).</summary>
         public double? TiempoPrimeraRespuestaHoras { get; set; }
-        public double? SatisfaccionPromedio { get; set; }
-        public int TotalCalificaciones { get; set; }
     }
 }

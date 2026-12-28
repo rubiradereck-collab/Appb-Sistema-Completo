@@ -17,7 +17,7 @@
    BD_Etapa3.sql. Haz un respaldo antes. Se puede volver a ejecutar.
 
    Instalación nueva: BD_Completa.sql -> BD_Etapa2.sql -> BD_Etapa3.sql
-                      -> BD_Etapa4.sql -> BD_Datos_Iniciales.sql
+                      -> BD_Etapa4.sql -> BD_Etapa5.sql -> BD_Datos_Iniciales.sql
                       -> BD_Seguridad_Roles.sql
    ============================================================================ */
 

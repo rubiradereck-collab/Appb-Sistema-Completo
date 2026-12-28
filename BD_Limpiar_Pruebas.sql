@@ -5,7 +5,7 @@
    que el Informe final y las estadísticas empiecen desde cero.
 
    BORRA:
-     - Todas las incidencias (y sus mensajes de Telegram, calificaciones y fechas)
+     - Todas las incidencias (y sus mensajes de Telegram y fechas)
      - El registro de envíos de guías
      - La línea base
      - La auditoría

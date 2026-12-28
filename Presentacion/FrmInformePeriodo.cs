@@ -27,7 +27,6 @@ namespace Presentacion
         private readonly TextBox txtResolucion = new TextBox();
         private readonly TextBox txtRespuesta = new TextBox();
         private readonly TextBox txtSla = new TextBox();
-        private readonly TextBox txtSatisfaccion = new TextBox();
         private readonly TextBox txtFuente = new TextBox();
         private readonly TextBox txtObservaciones = new TextBox();
         private readonly Label lblLineaBase = new Label();
@@ -77,7 +76,6 @@ namespace Presentacion
             Campo("Tiempo prom. de resolución (h)", txtResolucion, x, ref y, 120);
             Campo("Tiempo prom. de 1.ª respuesta (h)", txtRespuesta, x, ref y, 120);
             Campo("SLA cumplido (%)", txtSla, x, ref y, 120);
-            Campo("Satisfacción (1 a 5)", txtSatisfaccion, x, ref y, 120);
             Campo("Fuente de los datos", txtFuente, x, ref y, 430, "Ej.: Hoja de cálculo de soporte 2026");
             Controls.Add(Etiqueta("Observaciones", x, y + 4));
             txtObservaciones.Location = new Point(xc, y); txtObservaciones.Size = new Size(430, 54);
@@ -158,7 +156,6 @@ namespace Presentacion
                     txtResolucion.Text = Texto(lb.TiempoPromedioResolucionHoras);
                     txtRespuesta.Text = Texto(lb.TiempoPrimeraRespuestaHoras);
                     txtSla.Text = Texto(lb.PorcentajeSlaCumplido);
-                    txtSatisfaccion.Text = Texto(lb.SatisfaccionPromedio);
                     txtFuente.Text = lb.Fuente;
                     txtObservaciones.Text = lb.Observaciones;
                     lblLineaBase.Text = $"Guardada el {lb.FechaRegistro:dd/MM/yyyy}\npor {lb.NombreUsuario}";
@@ -200,7 +197,6 @@ namespace Presentacion
             ok &= LeerDecimal(txtResolucion, out decimal? resolucion);
             ok &= LeerDecimal(txtRespuesta, out decimal? respuesta);
             ok &= LeerDecimal(txtSla, out decimal? sla);
-            ok &= LeerDecimal(txtSatisfaccion, out decimal? satisfaccion);
             if (total.HasValue && total.Value != Math.Floor(total.Value))
             {
                 errorProvider.SetError(txtTotal, "Debe ser un número entero.");
@@ -217,7 +213,6 @@ namespace Presentacion
                     TiempoPromedioResolucionHoras = resolucion,
                     TiempoPrimeraRespuestaHoras = respuesta,
                     PorcentajeSlaCumplido = sla,
-                    SatisfaccionPromedio = satisfaccion,
                     Fuente = string.IsNullOrWhiteSpace(txtFuente.Text) ? null : txtFuente.Text.Trim(),
                     Observaciones = string.IsNullOrWhiteSpace(txtObservaciones.Text) ? null : txtObservaciones.Text.Trim()
                 };

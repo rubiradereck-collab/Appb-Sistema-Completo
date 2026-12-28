@@ -26,8 +26,6 @@ namespace Reportes
         public double? TiempoPrimeraRespuestaHoras { get; set; }
         public double? PorcentajeSlaCumplido { get; set; }
         public int TicketsEvaluadosSla { get; set; }
-        public double? Satisfaccion { get; set; }
-        public int Calificaciones { get; set; }
         public double? Adopcion { get; set; }
         public int EnviosGuias { get; set; }
         public int DestinatariosGuias { get; set; }
@@ -153,8 +151,6 @@ namespace Reportes
                 TiempoPrimeraRespuestaHoras = m.TiempoPrimeraRespuestaHoras,
                 PorcentajeSlaCumplido = m.PorcentajeSlaCumplido,
                 TicketsEvaluadosSla = m.TicketsEvaluadosSla,
-                Satisfaccion = m.SatisfaccionPromedio,
-                Calificaciones = m.TotalCalificaciones,
                 Adopcion = MetricasHelper.Adopcion(incs, usuariosActivos),
                 EnviosGuias = enviosPeriodo.Count,
                 DestinatariosGuias = enviosPeriodo.Sum(e => e.TotalDestinatarios)
@@ -247,15 +243,6 @@ namespace Reportes
                 },
                 new FilaComparativa
                 {
-                    Indicador = "Satisfacción promedio (1 a 5)",
-                    Base = Num(lb?.SatisfaccionPromedio, "0.0"),
-                    Primero = Num(d.PrimerMes.Satisfaccion, "0.0"),
-                    Ultimo = Num(d.UltimoMes.Satisfaccion, "0.0"),
-                    Total = Num(d.Total.Satisfaccion, "0.0"),
-                    Cambio = CambioRel(D(lb?.SatisfaccionPromedio), d.PrimerMes.Satisfaccion, d.UltimoMes.Satisfaccion)
-                },
-                new FilaComparativa
-                {
                     Indicador = "Adopción (% de usuarios que reportan)",
                     Base = "—",
                     Primero = Num(d.PrimerMes.Adopcion, "0.#", "%"),
@@ -320,7 +307,6 @@ namespace Reportes
                                 Tarjeta("T. resolución", Num(d.Total.TiempoResolucionHoras, "0.#", " h"));
                                 Tarjeta("T. 1.ª respuesta", Num(d.Total.TiempoPrimeraRespuestaHoras, "0.#", " h"));
                                 Tarjeta("SLA cumplido", Num(d.Total.PorcentajeSlaCumplido, "0.#", "%"));
-                                Tarjeta("Satisfacción", d.Total.Satisfaccion.HasValue ? Num(d.Total.Satisfaccion, "0.0", "/5") : "—");
                                 Tarjeta("Adopción", Num(d.Total.Adopcion, "0.#", "%"));
                             });
 
@@ -370,13 +356,13 @@ namespace Reportes
                                 table.ColumnsDefinition(c =>
                                 {
                                     c.RelativeColumn(2);
-                                    for (int i = 0; i < 9; i++) c.RelativeColumn(1);
+                                    for (int i = 0; i < 8; i++) c.RelativeColumn(1);
                                 });
                                 table.Header(h =>
                                 {
                                     void Cab(string t) => h.Cell().Element(c => c.Background(ColorAcero).Padding(5)).Text(t).FontColor(Colors.White).Bold().FontSize(8);
                                     Cab("Mes"); Cab("Registradas"); Cab("Anuladas"); Cab("Resueltas"); Cab("T. resol. (h)"); Cab("T. 1.ª resp. (h)");
-                                    Cab("SLA"); Cab("Satisfacción"); Cab("Adopción"); Cab("Guías (personas)");
+                                    Cab("SLA"); Cab("Adopción"); Cab("Guías (personas)");
                                 });
                                 int n = 0;
                                 foreach (var m in d.Meses)
@@ -390,7 +376,6 @@ namespace Reportes
                                     Celda(Num(m.TiempoResolucionHoras));
                                     Celda(Num(m.TiempoPrimeraRespuestaHoras));
                                     Celda(Num(m.PorcentajeSlaCumplido, "0.#", "%"));
-                                    Celda(m.Satisfaccion.HasValue ? $"{Num(m.Satisfaccion, "0.0")} ({m.Calificaciones})" : "—");
                                     Celda(Num(m.Adopcion, "0.#", "%"));
                                     Celda(m.DestinatariosGuias.ToString());
                                 }
@@ -457,7 +442,7 @@ namespace Reportes
                             col.Item().PaddingTop(10).Text(
                                 "Notas: el SLA se mide sobre tickets resueltos o cerrados (Alta 4 h, Media 24 h, Baja 72 h). " +
                                 "Los tickets anulados se muestran aparte y no cuentan en los demás indicadores. " +
-                                "La primera respuesta y la satisfacción solo existen para tickets creados después de su incorporación al sistema. " +
+                                "La primera respuesta solo existe para tickets creados después de su incorporación al sistema. " +
                                 $"La adopción se calcula sobre {d.UsuariosActivos} usuario(s) activo(s) con rol Usuario.")
                                 .FontSize(7).FontColor(Colors.Grey.Medium).Italic();
                         });
@@ -522,7 +507,7 @@ namespace Reportes
                     // Hoja 2: mes a mes (números, para graficar en Excel)
                     var meses = workbook.Worksheets.Add("Mes a mes");
                     Encabezados(meses, 1, "Mes", "Registradas", "Anuladas", "Resueltas", "% Resueltas", "T. resolución (h)", "T. 1.ª respuesta (h)",
-                        "% SLA cumplido", "Tickets evaluados SLA", "Satisfacción (1-5)", "Calificaciones", "% Adopción", "Envíos de guías", "Personas con guías");
+                        "% SLA cumplido", "Tickets evaluados SLA", "% Adopción", "Envíos de guías", "Personas con guías");
                     f = 2;
                     foreach (var m in d.Meses.Concat(new[] { d.Total }))
                     {
@@ -535,11 +520,9 @@ namespace Reportes
                         Numero(meses.Cell(f, 7), m.TiempoPrimeraRespuestaHoras);
                         Numero(meses.Cell(f, 8), m.PorcentajeSlaCumplido);
                         meses.Cell(f, 9).Value = m.TicketsEvaluadosSla;
-                        Numero(meses.Cell(f, 10), m.Satisfaccion);
-                        meses.Cell(f, 11).Value = m.Calificaciones;
-                        Numero(meses.Cell(f, 12), m.Adopcion);
-                        meses.Cell(f, 13).Value = m.EnviosGuias;
-                        meses.Cell(f, 14).Value = m.DestinatariosGuias;
+                        Numero(meses.Cell(f, 10), m.Adopcion);
+                        meses.Cell(f, 11).Value = m.EnviosGuias;
+                        meses.Cell(f, 12).Value = m.DestinatariosGuias;
                         f++;
                     }
                     meses.Row(f - 1).Style.Font.Bold = true;

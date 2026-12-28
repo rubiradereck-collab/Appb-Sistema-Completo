@@ -69,8 +69,6 @@ namespace Datos.Base_de_Datos
         public int? IdUsuarioReporta { get; set; }
         public DateTime? FechaAsignacion { get; set; }
         public DateTime? FechaPrimeraRespuesta { get; set; }
-        public int? Calificacion { get; set; }
-        public DateTime? FechaCalificacion { get; set; }
     }
 
     public class sp_TiposIncidencia_ListarResult

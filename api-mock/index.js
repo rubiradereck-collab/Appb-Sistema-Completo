@@ -57,7 +57,7 @@ const notificarNuevaIncidencia = async (pool, incidencia, origen = "App Móvil",
 const notificarActualizacionIncidencia = async (pool, incidenciaId, accion, _tecnicoId, _nuevoValor, idActor = null) => {
   try {
     const r = await pool.request().input('Id', sql.Int, incidenciaId).query(`
-      SELECT i.NumeroTicket, e.Nombre AS NombreEstado, i.Observaciones, i.Calificacion,
+      SELECT i.NumeroTicket, e.Nombre AS NombreEstado, i.Observaciones,
              t.IdUsuario AS IdTecnico, t.Nombre || ' ' || t.Apellido AS NombreTecnico,
              CASE WHEN t.Estado THEN t.TelegramChatId END AS ChatTecnico,
              u.IdUsuario AS IdReporta,
@@ -82,13 +82,7 @@ const notificarActualizacionIncidencia = async (pool, incidenciaId, accion, _tec
     } else if (accion === 'estado') {
       avisos.push([tecnico, `ℹ️ La ${ticket} ahora está ${estado}.`]);
       const obs = inc.Observaciones ? `\nObservación: ${inc.Observaciones}` : '';
-      // Etapa 3: al resolver o cerrar se pide la calificación (la respuesta la procesa el Bot)
-      const pedirEncuesta = (estado === 'Resuelto' || estado === 'Cerrado') && inc.Calificacion == null;
-      const encuesta = pedirEncuesta ? '\n\n¿Cómo calificas la atención? (1 = muy mala, 5 = excelente)' : '';
-      const teclado = pedirEncuesta
-        ? { inline_keyboard: [[1, 2, 3, 4, 5].map(n => ({ text: `${n} ⭐`, callback_data: `cal_${incidenciaId}_${n}` }))] }
-        : null;
-      avisos.push([reporta, `ℹ️ Tu ${ticket} ahora está ${estado}.${obs}${encuesta}`, teclado]);
+      avisos.push([reporta, `ℹ️ Tu ${ticket} ahora está ${estado}.${obs}`]);
     }
 
     const enviados = new Set();
@@ -1461,24 +1455,6 @@ app.put("/api/incidencias/:id", async (req, res) => {
     
     res.json({ success: true });
   } catch(err) { console.error(err); responderError(res, err); }
-});
-
-// Etapa 3: encuesta de satisfacción (solo quien reportó, una vez, con el ticket Resuelto o Cerrado)
-app.post("/api/incidencias/:id/calificacion", async (req, res) => {
-  try {
-    const id = aEntero(req.params.id);
-    const nota = aEntero(req.body.Calificacion);
-    if (!id) return res.status(400).json({ message: "Id inválido." });
-    if (!nota || nota < 1 || nota > 5) return res.status(400).json({ message: "La calificación debe estar entre 1 y 5." });
-    const pool = await getDb();
-    const r = await pool.request().input("Id", sql.Int, id).input("U", sql.Int, req.user.IdUsuario).input("N", sql.Int, nota)
-      .query("SELECT sp_incidencias_calificar(@Id, @U, @N) AS Resultado");
-    const resultado = r.recordset[0].Resultado ?? r.recordset[0].resultado;
-    if (resultado === 2) return res.status(409).json({ message: "Este ticket ya fue calificado." });
-    if (resultado !== 1) return res.status(403).json({ message: "Solo quien reportó el ticket puede calificarlo, y solo cuando está Resuelto o Cerrado." });
-    await registrarAuditoria(pool, req, "Calificar", id, `Calificación: ${nota} de 5`);
-    res.json({ success: true });
-  } catch (err) { responderError(res, err); }
 });
 
 // Etapa 4: "eliminar" anula el ticket (queda en el historial y en los informes).

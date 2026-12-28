@@ -26,10 +26,8 @@ namespace Logica.Gestion_de_Logica
                 throw new LogicaExcepciones("Los tiempos no pueden ser negativos.", null);
             if (lb.PorcentajeSlaCumplido < 0 || lb.PorcentajeSlaCumplido > 100)
                 throw new LogicaExcepciones("El porcentaje de SLA debe estar entre 0 y 100.", null);
-            if (lb.SatisfaccionPromedio < 1 || lb.SatisfaccionPromedio > 5)
-                throw new LogicaExcepciones("La satisfacción debe estar entre 1 y 5.", null);
             if (!lb.TotalIncidencias.HasValue && !lb.TiempoPromedioResolucionHoras.HasValue && !lb.TiempoPrimeraRespuestaHoras.HasValue
-                && !lb.PorcentajeSlaCumplido.HasValue && !lb.SatisfaccionPromedio.HasValue)
+                && !lb.PorcentajeSlaCumplido.HasValue)
                 throw new LogicaExcepciones("Ingresa al menos una cifra de la línea base.", null);
 
             try

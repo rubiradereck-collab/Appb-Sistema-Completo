@@ -92,3 +92,10 @@ jobs:
       run: |
         psql -h localhost -U postgres -d dbincidencias -v ON_ERROR_STOP=1 -f BD_Etapa4.sql
         psql -h localhost -U postgres -d dbincidencias -v ON_ERROR_STOP=1 -f BD_Etapa4.sql
+
+    - name: 🧩 Aplicar BD_Etapa5.sql (dos veces)
+      env:
+        PGPASSWORD: postgres
+      run: |
+        psql -h localhost -U postgres -d dbincidencias -v ON_ERROR_STOP=1 -f BD_Etapa5.sql
+        psql -h localhost -U postgres -d dbincidencias -v ON_ERROR_STOP=1 -f BD_Etapa5.sql

@@ -242,7 +242,7 @@ namespace Presentacion
 
         private void AplicarFormatoColumnas()
         {
-            foreach (string columna in new[] { "IdIncidencia", "IdArea", "IdPrioridad", "IdEstado", "IdTecnicoAsignado", "Descripcion", "Observaciones", "FilaVersion", "IdTipoIncidencia", "IdUsuarioReporta", "FechaCalificacion" })
+            foreach (string columna in new[] { "IdIncidencia", "IdArea", "IdPrioridad", "IdEstado", "IdTecnicoAsignado", "Descripcion", "Observaciones", "FilaVersion", "IdTipoIncidencia", "IdUsuarioReporta" })
             {
                 if (grid.Columns[columna] != null) grid.Columns[columna].Visible = false;
             }
@@ -261,7 +261,6 @@ namespace Presentacion
                 new { Nombre = "FechaAsignacion",       Titulo = "Asignada",      Peso = 105f },
                 new { Nombre = "FechaPrimeraRespuesta", Titulo = "1.ª respuesta", Peso = 105f },
                 new { Nombre = "FechaSolucion",         Titulo = "Solución",      Peso = 105f },
-                new { Nombre = "Calificacion",          Titulo = "Calif.",        Peso = 60f },
             };
 
             Font fuenteTitulo = grid.ColumnHeadersDefaultCellStyle.Font ?? grid.Font;
@@ -284,9 +283,6 @@ namespace Presentacion
                 if (col.ValueType == typeof(DateTime) || col.ValueType == typeof(DateTime?))
                     col.DefaultCellStyle.Format = "dd/MM/yy HH:mm";
             }
-
-            if (grid.Columns["Calificacion"] != null)
-                grid.Columns["Calificacion"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             // Títulos de dos palabras ("1.ª respuesta") pasan a dos líneas en vez de cortarse
             grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;

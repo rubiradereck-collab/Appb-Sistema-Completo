@@ -59,7 +59,7 @@ namespace Reportes
             return metricas;
         }
 
-        /// <summary>SLA cumplido, primera respuesta y satisfacción (Etapa 3).</summary>
+        /// <summary>SLA cumplido y primera respuesta (Etapa 3).</summary>
         public static void CalcularIndicadoresEtapa3(MetricasIncidencias metricas, List<Incidencia> incidencias)
         {
             var evaluables = incidencias
@@ -76,11 +76,6 @@ namespace Reportes
             var conRespuesta = incidencias.Where(i => i.FechaPrimeraRespuesta.HasValue).ToList();
             if (conRespuesta.Count > 0)
                 metricas.TiempoPrimeraRespuestaHoras = conRespuesta.Average(i => Math.Max(0, (i.FechaPrimeraRespuesta.Value - i.Fecha).TotalHours));
-
-            var calificadas = incidencias.Where(i => i.Calificacion.HasValue).ToList();
-            metricas.TotalCalificaciones = calificadas.Count;
-            if (calificadas.Count > 0)
-                metricas.SatisfaccionPromedio = calificadas.Average(i => i.Calificacion.Value);
         }
 
         /// <summary>

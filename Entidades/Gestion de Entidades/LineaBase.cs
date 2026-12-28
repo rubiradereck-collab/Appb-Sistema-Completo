@@ -18,7 +18,6 @@ namespace Entidades.Gestion_de_Entidades
         public decimal? TiempoPromedioResolucionHoras { get; set; }
         public decimal? TiempoPrimeraRespuestaHoras { get; set; }
         public decimal? PorcentajeSlaCumplido { get; set; }
-        public decimal? SatisfaccionPromedio { get; set; }
         public string Fuente { get; set; }
         public string Observaciones { get; set; }
     }
